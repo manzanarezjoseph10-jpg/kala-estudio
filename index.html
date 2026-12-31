@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#F5F1E9" />
+  <title>Kala Estudio — Arte mural minimalista impreso en España</title>
+  <meta
+    name="description"
+    content="Colección corta de tres piezas minimalistas en papel artístico mate de 200 g/m² y cuadro enmarcado en madera, impresas bajo demanda en España y la Unión Europea."
+  />
+  <link rel="stylesheet" href="./font.css" />
+  <link rel="stylesheet" href="./menu.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- Apertura Taste Skill `library` (5fr / 7fr) con galería 3D WebGL interactiva -->
+  <header id="inicio" class="ts-library">
+    <nav class="menu" data-ts-menu="Menú" aria-label="Navegación principal">
+      <a href="#inicio" rel="home">Kala Estudio</a>
+      <a href="#coleccion">Colección</a>
+      <a href="#escala">Medidas</a>
+      <a href="#bolsa" id="nav-cart-link" data-ts-keep>Bolsa (<span id="nav-cart-count">0</span>)</a>
+    </nav>
+
+    <h1 class="title">Obra serena para paredes que respiran.</h1>
+
+    <p class="context">
+      Tres piezas minimalistas impresas bajo demanda en España sobre papel mate sin reflejos de 200&nbsp;g/m², disponibles en 30×40&nbsp;cm y 50×70&nbsp;cm.
+    </p>
+
+    <div class="action hero-action-group">
+      <a class="ts-button" href="#coleccion">Explorar la colección</a>
+      <button type="button" class="text-action" id="hero-add-active">Añadir obra visible · 25,99&nbsp;€</button>
+    </div>
+
+    <div class="work hero-stage-shell">
+      <div
+        class="gallery-3d-stage"
+        id="gallery-3d-stage"
+        tabindex="0"
+        role="region"
+        aria-roledescription="galería 3D interactiva"
+        aria-label="Inspección 3D de las tres obras de Kala Estudio"
+      >
+        <canvas id="kala-3d-canvas" aria-hidden="true"></canvas>
+        <div class="stage-fallback" id="stage-fallback" hidden>
+          <img src="./assets/arcos-artwork.webp" alt="Lámina Minimalista — Arcos en Calma" />
+        </div>
+        <div class="stage-hud">
+          <div class="stage-hud-meta">
+            <strong id="stage-title">Arcos en Calma</strong>
+            <span id="stage-meta" class="tabular">Lámina mate 200 g/m² · Desde 25,99 €</span>
+          </div>
+          <div class="stage-hud-controls">
+            <button type="button" class="hud-icon-btn" id="prev-work" aria-label="Obra anterior">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6" />
+              </svg>
+            </button>
+            <button type="button" class="hud-pill-btn" id="flip-work">Girar reverso 3D</button>
+            <button type="button" class="hud-icon-btn" id="next-work" aria-label="Obra siguiente">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M9 18l6-6-6-6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-footer-bar">
+        <div class="stage-tabs" id="stage-tabs" role="tablist" aria-label="Seleccionar pieza en el espacio 3D">
+          <button type="button" class="stage-tab" role="tab" data-index="0" aria-selected="true">Arcos en Calma</button>
+          <button type="button" class="stage-tab" role="tab" data-index="1" aria-selected="false">Lámina Silencio</button>
+          <button type="button" class="stage-tab" role="tab" data-index="2" aria-selected="false">Forma Orgánica</button>
+        </div>
+        <p class="stage-hint">Arrastra la obra para girarla 360° · Arrastra el fondo para cambiar de pieza</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido" class="ts-flow">
+    <!-- Pieza 2: Índice de colección en superficie oliva oscura (intercambio fondo/tinta de Taste Skill) -->
+    <section id="coleccion" class="piece-2 band-dark">
+      <div class="heading">
+        <h2 class="ts-title">Tres obras elegidas para convivir con la luz diaria.</h2>
+        <p class="band-lead">
+          Elige formato europeo estándar (30×40&nbsp;cm o 50×70&nbsp;cm), alterna entre fotografía de estudio y lámina plana o gira cada obra arriba en 3D.
+        </p>
+      </div>
+
+      <div class="work collection-exhibition" id="collection-exhibition"></div>
+    </section>
+
+    <!-- Pieza 3: Movimiento / Luz real en el espacio -->
+    <section id="espacios" class="piece-3">
+      <h2 class="heading ts-title">Luz de mañana sobre papel sin brillos.</h2>
+
+      <figure class="work editorial-figure">
+        <img
+          src="./assets/kala-studio-arcos.webp"
+          alt="Lámina Arcos en Calma enmarcada en roble natural sobre sofá de lino bajo luz matinal"
+          width="864"
+          height="1152"
+          loading="lazy"
+        />
+        <figcaption>
+          <strong>Arcos en Calma</strong> en formato 50×70&nbsp;cm: tonos arena y terracota sobre papel mate de 200&nbsp;g/m² que absorbe el reflejo directo de ventanas.
+        </figcaption>
+      </figure>
+
+      <figure class="other editorial-figure">
+        <img
+          src="./assets/kala-studio-silencio.webp"
+          alt="Cuadro enmarcado Lámina Silencio en marco negro mate sobre consola de roble"
+          width="864"
+          height="1152"
+          loading="lazy"
+        />
+        <figcaption>
+          <strong>Lámina Silencio</strong> incluye marco de madera negro mate y frontal protector, lista para colgar nada más abrir la caja.
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- Pieza 4: Construcción — macro táctil de papel y marco -->
+    <section id="materiales" class="piece-4 band-dark">
+      <div class="other material-headline">
+        <h2 class="ts-title">Papel de 200&nbsp;g/m² y unión a inglete.</h2>
+      </div>
+
+      <figure class="work macro-figure">
+        <img
+          src="./assets/kala-studio-macro.webp"
+          alt="Detalle macro de la esquina del marco negro mate de Lámina Silencio junto al papel mate texturizado de Forma Orgánica"
+          width="1152"
+          height="864"
+          loading="lazy"
+        />
+      </figure>
+
+      <div class="context material-copy">
+        <p>
+          Imprimimos cada pedido en talleres de España y la Unión Europea sobre papel artístico mate de 200&nbsp;g/m² con acabado aterciopelado. No hay laminados plásticos ni reflejos frente a ventanas o lámparas de escritorio.
+        </p>
+        <p>
+          <strong>Lámina Silencio</strong> llega ya montada en marco de madera negro mate con trasera rígida lista para colgar. <strong>Arcos en Calma</strong> y <strong>Forma Orgánica</strong> se envían como lámina sin marco en medidas europeas universales.
+        </p>
+      </div>
+    </section>
+
+    <!-- Pieza 5: Fit — Comparador interactivo de escala real en pared (30x40 vs 50x70) -->
+    <section id="escala" class="piece-5">
+      <div class="work scale-studio" id="scale-studio">
+        <div class="scale-wall" data-size="50x70">
+          <div class="scale-frame-wrap" id="scale-frame-wrap">
+            <div class="scale-art-frame" id="scale-art-frame" data-framed="false">
+              <img id="scale-art-img" src="./assets/arcos-artwork.webp" alt="Vista proporcional de Arcos en Calma en pared" />
+            </div>
+            <div class="scale-dim-label tabular" id="scale-dim-label">50 × 70 cm</div>
+          </div>
+
+          <div class="scale-furniture" id="scale-furniture" aria-hidden="true">
+            <div class="furniture-sofa" id="furniture-sofa">
+              <span class="furniture-ruler tabular">Referencia: sofá de 200 cm</span>
+            </div>
+            <div class="furniture-desk" id="furniture-desk" hidden>
+              <span class="furniture-ruler tabular">Referencia: escritorio de 120 cm</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="heading">
+        <h2 class="ts-title">Comprueba el tamaño real antes de elegir.</h2>
+        <p class="scale-sub">
+          Cambia de obra y compara cómo respira <strong>30×40&nbsp;cm</strong> sobre un escritorio frente a <strong>50×70&nbsp;cm</strong> sobre un sofá estándar.
+        </p>
+      </div>
+
+      <div class="action scale-controls-panel">
+        <div class="control-block">
+          <span class="control-label">Obra en pared</span>
+          <div class="segmented-row" id="scale-piece-group" role="group" aria-label="Elegir obra en el comparador">
+            <button type="button" class="seg-btn" data-piece="arcos-en-calma" aria-pressed="true">Arcos en Calma</button>
+            <button type="button" class="seg-btn" data-piece="lamina-silencio" aria-pressed="false">Lámina Silencio</button>
+            <button type="button" class="seg-btn" data-piece="forma-organica" aria-pressed="false">Forma Orgánica</button>
+          </div>
+        </div>
+
+        <div class="control-block">
+          <span class="control-label">Formato europeo</span>
+          <div class="segmented-row" id="scale-size-group" role="group" aria-label="Elegir formato en centímetros">
+            <button type="button" class="seg-btn" data-size="0" aria-pressed="false">30×40 cm · Escritorio</button>
+            <button type="button" class="seg-btn" data-size="1" aria-pressed="true">50×70 cm · Sofá</button>
+          </div>
+        </div>
+
+        <div class="scale-summary-row">
+          <div>
+            <strong id="scale-selected-name">Arcos en Calma · 50×70 cm</strong>
+            <span id="scale-selected-format">Lámina sin marco · Papel mate 200 g/m²</span>
+          </div>
+          <strong class="scale-price tabular" id="scale-selected-price">39,99 €</strong>
+        </div>
+
+        <button type="button" class="ts-button scale-add-btn" id="scale-add-btn">
+          Añadir esta medida a la bolsa · 39,99 €
+        </button>
+      </div>
+    </section>
+
+    <!-- Pieza 6: Contexto — Composición en díptico y pieza individual -->
+    <section class="piece-6">
+      <figure class="work editorial-figure">
+        <img
+          src="./assets/kala-studio-diptych.webp"
+          alt="Díptico de Arcos en Calma y Forma Orgánica sobre banco de roble claro en pared de cal"
+          width="1344"
+          height="756"
+          loading="lazy"
+        />
+        <figcaption>
+          <strong>Arcos en Calma + Forma Orgánica</strong> comparten base arena y tinta carbón para colgar juntas sin ruido visual.
+        </figcaption>
+      </figure>
+
+      <figure class="other editorial-figure">
+        <img
+          src="./assets/kala-studio-organica.webp"
+          alt="Lámina Forma Orgánica en tonos piedra y verde oliva sobre mesa de estudio de roble"
+          width="864"
+          height="1152"
+          loading="lazy"
+        />
+        <figcaption>
+          <strong>Forma Orgánica</strong> en solitario sobre zona de lectura o despacho.
+        </figcaption>
+      </figure>
+
+      <div class="context diptych-copy">
+        <h2 class="ts-title">Una pieza calma un rincón; dos ordenan la pared entera.</h2>
+        <p>
+          Puedes añadir varias obras o medidas distintas a tu bolsa y tramitarlas juntas en un único pedido directo de Shopify.
+        </p>
+        <button type="button" class="text-action" id="add-diptych-btn">
+          Añadir díptico Arcos + Orgánica (50×70 cm) a la bolsa
+        </button>
+      </div>
+    </section>
+
+    <!-- Pieza 7: Qué incluye cada formato y logística local -->
+    <section id="envio" class="piece-7">
+      <div class="heading">
+        <h2 class="ts-title">Qué llega a casa y envío local en España y UE.</h2>
+      </div>
+
+      <div class="records specs-column">
+        <dl class="facts-list">
+          <div class="fact-row">
+            <dt>Con marco incluido</dt>
+            <dd><strong>Lámina Silencio</strong> se envía ya enmarcada con frontal protector y trasera lista para colgar.</dd>
+          </div>
+          <div class="fact-row">
+            <dt>Láminas sin marco</dt>
+            <dd><strong>Arcos en Calma</strong> y <strong>Forma Orgánica</strong> llegan protegidas en tubo o sobre rígido; admiten cualquier marco estándar europeo 30×40&nbsp;cm o 50×70&nbsp;cm.</dd>
+          </div>
+          <div class="fact-row">
+            <dt>Producción y plazo</dt>
+            <dd>Impresión bajo demanda en España y la Unión Europea (sin aduanas). Entrega estimada en 3–5 días laborables.</dd>
+          </div>
+          <div class="fact-row">
+            <dt>Pago y devolución</dt>
+            <dd>Checkout oficial con Visa, Mastercard, Apple Pay, Google Pay, Shop Pay y PayPal. Derecho legal de devolución de 14 días en la UE.</dd>
+          </div>
+        </dl>
+
+        <div class="faq-accordion">
+          <details>
+            <summary>¿Los colores de la lámina real coinciden con la vista 3D?</summary>
+            <p>Sí. Las texturas de la galería 3D y de las fotografías proceden directamente del archivo de impresión real en tonos arena, piedra, terracota y oliva sobre papel mate de 200&nbsp;g/m².</p>
+          </details>
+          <details>
+            <summary>¿Puedo mezclar distintos tamaños en un mismo pedido?</summary>
+            <p>Sí. Añade cada pieza y medida a tu bolsa lateral y al pulsar finalizar pasarás al checkout oficial de Kala Estudio en Shopify con todas las variantes cargadas.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pieza 8: Cierre con la pieza elegida al lado de la acción final -->
+    <section class="piece-8">
+      <div class="work order-preview-card">
+        <img id="order-preview-img" src="./assets/kala-studio-arcos.webp" alt="Vista previa de la obra seleccionada" />
+      </div>
+
+      <div class="context order-copy">
+        <h2 class="ts-title" id="order-heading">Lleva Arcos en Calma a tu pared.</h2>
+        <p id="order-terms">
+          Formato seleccionado: <strong>50×70&nbsp;cm</strong> · <span class="tabular">39,99&nbsp;€</span> · Impresión local en España / UE y entrega estimada en 3–5 días laborables.
+        </p>
+      </div>
+
+      <div class="action order-actions">
+        <a
+          class="ts-button"
+          id="order-direct-checkout"
+          href="https://01eewh-be.myshopify.com/cart/61943685153102:1"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Comprar ahora · 39,99 €
+        </a>
+        <button type="button" class="text-action" id="order-open-bag">Abrir bolsa (<span id="order-bag-count">0</span>)</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong class="ts-title footer-brand">Kala Estudio</strong>
+        <p class="footer-note">Arte mural minimalista impreso bajo demanda en España y Unión Europea.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#coleccion">Colección</a>
+        <a href="#escala">Medidas</a>
+        <a href="https://01eewh-be.myshopify.com/policies/privacy-policy" target="_blank" rel="noreferrer">Privacidad</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Panel lateral translúcido estilo Apple para bolsa multi-obra -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-heading" hidden>
+    <div class="drawer-head">
+      <h2 id="cart-heading" class="ts-title">Tu bolsa</h2>
+      <button type="button" class="hud-icon-btn" id="cart-close-btn" aria-label="Cerrar bolsa">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="cart-items"></div>
+    <div class="drawer-foot">
+      <div class="drawer-total">
+        <span>Total estimado</span>
+        <strong id="cart-total" class="tabular">0,00 €</strong>
+      </div>
+      <p class="drawer-note">Checkout oficial seguro con tarjeta, Apple Pay, Google Pay, Shop Pay y PayPal.</p>
+      <a class="ts-button drawer-checkout-btn" id="checkout-link" href="https://01eewh-be.myshopify.com/cart" target="_blank" rel="noreferrer">
+        Finalizar pedido en Shopify
+      </a>
+    </div>
+  </aside>
+
+  <div class="toast" id="bag-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./menu.js" defer></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
