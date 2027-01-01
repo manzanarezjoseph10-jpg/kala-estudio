@@ -1,6 +1,18 @@
 import { mountKalaGallery3D } from "./gallery3d.js";
+import { mountMuralStudio } from "./muralStudio.js";
 
 const SHOPIFY_ORIGIN = "https://01eewh-be.myshopify.com";
+
+const CUSTOM_PRODUCT = {
+  id: "lamina-personalizada",
+  title: "Mi obra personalizada",
+  variants: [
+    { id: "62493891723598", label: "30×40 cm · Lámina mate", price: 32.9 },
+    { id: "62493891756366", label: "50×70 cm · Lámina mate", price: 42.9 },
+    { id: "62493891789134", label: "30×40 cm · Con marco negro", price: 44.9 },
+    { id: "62493891821902", label: "50×70 cm · Con marco negro", price: 58.9 },
+  ],
+};
 
 const PRODUCTS = [
   {
@@ -265,20 +277,21 @@ function syncScaleAndOrder() {
 }
 
 // --- Bolsa de compra conectada al checkout oficial de Shopify ---
-function addToCart(productId, variantIdx, { openAfter = true } = {}) {
-  const product = getProduct(productId);
-  const variant = product.variants[variantIdx];
-  const existing = cart.find((item) => item.variantId === variant.id);
+function addItemToCart(itemSpec, { openAfter = true } = {}) {
+  const key = itemSpec.customNote ? `${itemSpec.variantId}::${itemSpec.customNote}` : itemSpec.variantId;
+  const existing = cart.find((item) => item.key === key);
   if (existing) {
     existing.qty += 1;
   } else {
     cart.push({
-      productId: product.id,
-      title: product.title,
-      label: variant.label,
-      price: variant.price,
-      variantId: variant.id,
-      image: product.studioImage,
+      key,
+      productId: itemSpec.productId,
+      title: itemSpec.title,
+      label: itemSpec.label,
+      price: itemSpec.price,
+      variantId: itemSpec.variantId,
+      image: itemSpec.image,
+      customNote: itemSpec.customNote || "",
       qty: 1,
     });
   }
@@ -286,12 +299,28 @@ function addToCart(productId, variantIdx, { openAfter = true } = {}) {
   if (openAfter) {
     openDrawer();
   } else {
-    showToast(`${product.title} (${variant.label}) añadido a tu bolsa`);
+    showToast(`${itemSpec.title} (${itemSpec.label}) añadido a tu bolsa`);
   }
 }
 
-function updateCartQty(variantId, delta) {
-  const idx = cart.findIndex((i) => i.variantId === variantId);
+function addToCart(productId, variantIdx, opts = { openAfter: true }) {
+  const product = getProduct(productId);
+  const variant = product.variants[variantIdx];
+  addItemToCart(
+    {
+      productId: product.id,
+      title: product.title,
+      label: variant.label,
+      price: variant.price,
+      variantId: variant.id,
+      image: product.studioImage,
+    },
+    opts,
+  );
+}
+
+function updateCartQty(itemKey, delta) {
+  const idx = cart.findIndex((i) => i.key === itemKey);
   if (idx === -1) return;
   cart[idx].qty += delta;
   if (cart[idx].qty <= 0) cart.splice(idx, 1);
@@ -300,8 +329,19 @@ function updateCartQty(variantId, delta) {
 
 function buildShopifyCheckoutUrl() {
   if (!cart.length) return `${SHOPIFY_ORIGIN}/cart`;
-  const spec = cart.map((item) => `${item.variantId}:${item.qty}`).join(",");
-  return `${SHOPIFY_ORIGIN}/cart/${spec}`;
+  // Agrupar cantidades si el cliente añade dos diseños personalizados con la misma variante
+  const byVariant = new Map();
+  const customNotes = [];
+  cart.forEach((item) => {
+    byVariant.set(item.variantId, (byVariant.get(item.variantId) || 0) + item.qty);
+    if (item.customNote) {
+      customNotes.push(`${item.qty}x ${item.customNote}`);
+    }
+  });
+  const spec = [...byVariant.entries()].map(([id, qty]) => `${id}:${qty}`).join(",");
+  if (!customNotes.length) return `${SHOPIFY_ORIGIN}/cart/${spec}`;
+  const note = customNotes.join(" | ").slice(0, 600);
+  return `${SHOPIFY_ORIGIN}/cart/${spec}?note=${encodeURIComponent(note)}`;
 }
 
 function renderCart() {
@@ -314,7 +354,7 @@ function renderCart() {
   checkoutLinkEl.href = buildShopifyCheckoutUrl();
 
   if (!cart.length) {
-    cartItemsEl.innerHTML = `<p class="cart-empty">Tu bolsa está vacía. Selecciona cualquier obra en 30×40 cm o 50×70 cm para empezar.</p>`;
+    cartItemsEl.innerHTML = `<p class="cart-empty">Tu bolsa está vacía. Selecciona cualquier obra en 30×40 cm o 50×70 cm, o diseña tu propio mural.</p>`;
     checkoutLinkEl.setAttribute("aria-disabled", "true");
     return;
   }
@@ -327,10 +367,10 @@ function renderCart() {
     row.innerHTML = `
       <img src="${item.image}" alt="${item.title}" />
       <div class="cart-line-info">
-        <strong>${item.title}</strong>
-        <span class="cart-line-meta">${item.label} · <span class="tabular">${formatEur(item.price)}</span></span>
+        <strong></strong>
+        <span class="cart-line-meta"></span>
         <div class="cart-line-controls">
-          <div class="qty-stepper" role="group" aria-label="Cantidad de ${item.title}">
+          <div class="qty-stepper" role="group">
             <button type="button" data-action="dec" aria-label="Quitar uno">−</button>
             <span class="tabular">${item.qty}</span>
             <button type="button" data-action="inc" aria-label="Añadir uno">+</button>
@@ -339,8 +379,17 @@ function renderCart() {
         </div>
       </div>
     `;
-    row.querySelector('[data-action="dec"]').addEventListener("click", () => updateCartQty(item.variantId, -1));
-    row.querySelector('[data-action="inc"]').addEventListener("click", () => updateCartQty(item.variantId, 1));
+    const infoEl = row.querySelector(".cart-line-info");
+    infoEl.querySelector("strong").textContent = item.title;
+    infoEl.querySelector(".cart-line-meta").textContent = `${item.label} · ${formatEur(item.price)}`;
+    if (item.customNote) {
+      const noteEl = document.createElement("p");
+      noteEl.className = "cart-line-custom";
+      noteEl.textContent = item.customNote;
+      infoEl.insertBefore(noteEl, infoEl.querySelector(".cart-line-controls"));
+    }
+    row.querySelector('[data-action="dec"]').addEventListener("click", () => updateCartQty(item.key, -1));
+    row.querySelector('[data-action="inc"]').addEventListener("click", () => updateCartQty(item.key, 1));
     cartItemsEl.appendChild(row);
   });
 }
@@ -422,6 +471,15 @@ renderCollection();
 syncHeroMeta(0);
 syncScaleAndOrder();
 renderCart();
+
+mountMuralStudio({
+  rootEl: document.getElementById("mural-studio-root"),
+  products: PRODUCTS,
+  customProduct: CUSTOM_PRODUCT,
+  formatEur,
+  onAddItem: addItemToCart,
+  onToast: showToast,
+});
 
 mountKalaGallery3D({
   stageEl,
